@@ -11,7 +11,11 @@
   --glass-border: rgba(255, 255, 255, 0.1);
   --font-main: 'Inter', system-ui, -apple-system, sans-serif;
   --font-display: 'Orbitron', sans-serif;
-  /* For futuristic headers if added later */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --shadow-glow: 0 0 20px rgba(0, 245, 212, 0.3);
 }
 
 * {
@@ -33,15 +37,15 @@ a {
   text-decoration: none;
 }
 
-/* Glassmorphism Utility */
+/* ─── Glassmorphism ─────────────────────────── */
 .glass {
   background: var(--glass-bg);
   backdrop-filter: blur(10px);
   border: 1px solid var(--glass-border);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
 }
 
-/* Typography Utilities */
+/* ─── Typography ────────────────────────────── */
 .text-gradient {
   background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
   -webkit-background-clip: text;
@@ -49,14 +53,47 @@ a {
   background-clip: text;
 }
 
+/* ─── Layout ────────────────────────────────── */
 .section-padding {
   padding: 4rem 2rem;
   max-width: 1200px;
   margin: 0 auto;
 }
 
+/* ─── Interactive ───────────────────────────── */
 button {
   cursor: pointer;
   border: none;
   font-family: inherit;
+}
+
+/* Visible focus states for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 2px;
+}
+
+/* Ensure minimum tap target size on touch devices */
+@media (pointer: coarse) {
+
+  button,
+  a,
+  select,
+  input[type="submit"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ─── Reduced Motion ────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

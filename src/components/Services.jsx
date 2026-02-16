@@ -1,21 +1,19 @@
-import React from 'react';
-
 const services = [
     {
-        title: 'Viral Thumbnails',
-        description: 'High-CTR designs that stop the scroll and explode your views.',
+        title: 'Managed Thumbnail Strategy',
+        description: 'We A/B test and design high-CTR thumbnails that explode your views.',
         icon: '🔥', // Placeholder for now, can use Lucide/Heroicons later
         color: 'from-orange-500 to-red-500'
     },
     {
-        title: 'AI Brand Content',
-        description: 'Aesthetic, AI-generated posts and reels for Instagram & TikTok.',
+        title: 'Hands-Free Social Presence',
+        description: 'Aesthetic, on-brand posts and reels delivered to you. We handle the consistency.',
         icon: '✨',
         color: 'from-purple-500 to-pink-500'
     },
     {
-        title: 'Ad Creatives',
-        description: 'Professional-grade product ads that convert like crazy.',
+        title: 'High-ROAS Visuals',
+        description: 'Ad creatives designed to convert. Focus on the ROI, not the pixels.',
         icon: '🚀',
         color: 'from-blue-500 to-cyan-500'
     }

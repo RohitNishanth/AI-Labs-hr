@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { trackEvent } from '../utils/analytics';
 
 const Contact = () => {
     const [formData, setFormData] = useState({
         name: '',
         email: '',
         service: 'thumbnails',
-        message: ''
+        message: '',
     });
 
     const handleChange = (e) => {
@@ -14,6 +15,7 @@ const Contact = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
+        trackEvent('contact', 'submit', formData.service);
         console.log('Form Submitted:', formData);
         alert("Thanks for reaching out! We'll get back to you shortly.");
     };
@@ -30,25 +32,27 @@ const Contact = () => {
                 <form onSubmit={handleSubmit} className="glass p-8 md:p-12 text-left space-y-6 max-w-2xl mx-auto">
                     <div className="grid md:grid-cols-2 gap-6">
                         <div>
-                            <label className="block text-sm font-bold mb-2 text-[var(--text-secondary)]">Name</label>
+                            <label htmlFor="contact-name" className="block text-sm font-bold mb-2 text-[var(--text-secondary)]">Name</label>
                             <input
+                                id="contact-name"
                                 type="text"
                                 name="name"
                                 value={formData.name}
                                 onChange={handleChange}
-                                className="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-[var(--accent-secondary)] transition-colors"
+                                className="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-[var(--accent-secondary)] focus-visible:ring-2 focus-visible:ring-[var(--accent-secondary)] transition-colors"
                                 placeholder="John Doe"
                                 required
                             />
                         </div>
                         <div>
-                            <label className="block text-sm font-bold mb-2 text-[var(--text-secondary)]">Email</label>
+                            <label htmlFor="contact-email" className="block text-sm font-bold mb-2 text-[var(--text-secondary)]">Email</label>
                             <input
+                                id="contact-email"
                                 type="email"
                                 name="email"
                                 value={formData.email}
                                 onChange={handleChange}
-                                className="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-[var(--accent-secondary)] transition-colors"
+                                className="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-[var(--accent-secondary)] focus-visible:ring-2 focus-visible:ring-[var(--accent-secondary)] transition-colors"
                                 placeholder="john@example.com"
                                 required
                             />
@@ -56,12 +60,13 @@ const Contact = () => {
                     </div>
 
                     <div>
-                        <label className="block text-sm font-bold mb-2 text-[var(--text-secondary)]">Service Needed</label>
+                        <label htmlFor="contact-service" className="block text-sm font-bold mb-2 text-[var(--text-secondary)]">Service Needed</label>
                         <select
+                            id="contact-service"
                             name="service"
                             value={formData.service}
                             onChange={handleChange}
-                            className="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-[var(--accent-secondary)] transition-colors"
+                            className="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-[var(--accent-secondary)] focus-visible:ring-2 focus-visible:ring-[var(--accent-secondary)] transition-colors"
                         >
                             <option value="thumbnails">Viral Thumbnails</option>
                             <option value="branding">AI Brand Content</option>
@@ -71,19 +76,20 @@ const Contact = () => {
                     </div>
 
                     <div>
-                        <label className="block text-sm font-bold mb-2 text-[var(--text-secondary)]">Message</label>
+                        <label htmlFor="contact-message" className="block text-sm font-bold mb-2 text-[var(--text-secondary)]">Message</label>
                         <textarea
+                            id="contact-message"
                             name="message"
                             value={formData.message}
                             onChange={handleChange}
-                            className="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white h-32 focus:outline-none focus:border-[var(--accent-secondary)] transition-colors"
+                            className="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white h-32 focus:outline-none focus:border-[var(--accent-secondary)] focus-visible:ring-2 focus-visible:ring-[var(--accent-secondary)] transition-colors"
                             placeholder="Tell us about your project..."
                         ></textarea>
                     </div>
 
                     <button
                         type="submit"
-                        className="w-full bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] text-black font-bold py-4 rounded-lg transform hover:scale-[1.02] transition-transform shadow-lg hover:shadow-[0_0_20px_rgba(0,245,212,0.4)]"
+                        className="w-full bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] text-black font-bold py-4 rounded-lg transform hover:scale-[1.02] transition-transform shadow-lg hover:shadow-[0_0_20px_rgba(0,245,212,0.4)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-secondary)]"
                     >
                         Get a Quote
                     </button>
